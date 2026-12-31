@@ -1,5 +1,6 @@
 import { Download, ExternalLink, KeyRound, MapPin, Search, Trash2, Upload } from 'lucide-react'
 import { useState, type ChangeEvent, type FormEvent } from 'react'
+import { Link } from 'react-router'
 import { btnDanger, btnPrimary, btnSecondary, field } from '../components/styles.ts'
 import { APP_VERSION, DEFAULT_GEMINI_MODEL } from '../config.ts'
 import { backupFileName, fromBackup, parseBackup, toBackup, type Backup, type RestoreMode } from '../domain/backup.ts'
@@ -51,15 +52,23 @@ function GeminiSection() {
     <section className="flex flex-col gap-3 rounded-card border border-border bg-surface p-4">
       <h2 className="font-display text-xl font-semibold">{g.title}</h2>
       <p className="text-sm text-text-muted">{g.hint}</p>
-      <a
-        href="https://aistudio.google.com/apikey"
-        target="_blank"
-        rel="noopener"
-        className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm text-gold underline underline-offset-2"
-      >
-        {g.getKey}
-        <ExternalLink size={14} aria-hidden />
-      </a>
+      <div className="flex flex-wrap gap-x-5">
+        <a
+          href="https://aistudio.google.com/apikey"
+          target="_blank"
+          rel="noopener"
+          className="inline-flex min-h-11 w-fit items-center gap-1.5 text-sm text-gold underline underline-offset-2"
+        >
+          {g.getKey}
+          <ExternalLink size={14} aria-hidden />
+        </a>
+        <Link
+          to="/help?section=ai"
+          className="inline-flex min-h-11 w-fit items-center text-sm text-gold underline underline-offset-2"
+        >
+          {g.howTo}
+        </Link>
+      </div>
 
       {geminiKey ? (
         <div className="flex items-center justify-between gap-2">
@@ -337,6 +346,9 @@ function AboutSection() {
     <section className="flex flex-col gap-2 rounded-card border border-border bg-surface p-4">
       <h2 className="font-display text-xl font-semibold">{a.title}</h2>
       <p className="text-sm text-text-muted">{a.privacy}</p>
+      <Link to="/help" className="inline-flex min-h-11 w-fit items-center text-sm text-gold underline underline-offset-2">
+        {a.help}
+      </Link>
       <p className="text-sm text-text-muted">
         {strings.appName} · {a.version} {APP_VERSION}
       </p>
