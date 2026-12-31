@@ -20,11 +20,22 @@ export default function AiNotice({ code, picks }: Props) {
     <div className="flex flex-col gap-4">
       <div role="alert" className="flex flex-col items-start gap-3 rounded-card border border-border bg-surface p-4">
         <p>{a.errors[code]}</p>
-        {fixInSettings && (
-          <Link to="/settings" className={btnSecondary}>
-            {a.openSettings}
-          </Link>
-        )}
+        <div className="flex flex-wrap gap-2">
+          {fixInSettings && (
+            <Link to="/settings" className={btnSecondary}>
+              {a.openSettings}
+            </Link>
+          )}
+          {code === 'no_key' ? (
+            <Link to="/help?section=ai" className={btnSecondary}>
+              {a.howToKey}
+            </Link>
+          ) : (
+            <Link to="/help?section=problems" className={btnSecondary}>
+              {a.whatToDo}
+            </Link>
+          )}
+        </div>
       </div>
       {code !== 'no_key' && picks.length > 0 && (
         <section className="flex flex-col gap-3">

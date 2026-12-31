@@ -8,6 +8,7 @@ import { createHashRouter, RouterProvider } from 'react-router'
 import App from './App.tsx'
 import Create from './routes/Create.tsx'
 import Discover from './routes/Discover.tsx'
+import Help from './routes/Help.tsx'
 import IdeaDetail from './routes/IdeaDetail.tsx'
 import IdeaForm from './routes/IdeaForm.tsx'
 import Now from './routes/Now.tsx'
@@ -30,6 +31,7 @@ const router = createHashRouter([
           { path: 'create', element: <Create /> },
           { path: 'saved', element: <Saved /> },
           { path: 'settings', element: <Settings /> },
+          { path: 'help', element: <Help /> },
           { path: 'idea/new', element: <IdeaForm /> },
           { path: 'idea/:id', element: <IdeaDetail /> },
           { path: 'idea/:id/edit', element: <IdeaForm /> },

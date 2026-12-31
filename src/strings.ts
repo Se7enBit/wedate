@@ -42,11 +42,13 @@ export const strings = {
       title: 'About',
       version: 'Version',
       privacy: 'No accounts and no tracking. Your data stays on this phone.',
+      help: 'Help and setup',
     },
     gemini: {
       title: 'AI ideas',
       hint: 'Paste a free Gemini API key. It stays on this phone and is only sent to Google.',
       getKey: 'Get a free key at Google AI Studio',
+      howTo: 'How to set it up',
       key: 'Gemini API key',
       keyPlaceholder: 'Paste your key',
       replacePlaceholder: 'Paste a new key',
@@ -86,6 +88,73 @@ export const strings = {
       },
     },
   },
+  help: {
+    title: 'Help',
+    open: 'Open help',
+    intro: 'How to get WeDate set up. It takes a couple of minutes.',
+    install: {
+      title: 'Put it on your home screen',
+      installed: "You're using the installed app, so this part is done.",
+      iphone: 'iPhone: in Safari, tap Share, then Add to Home Screen.',
+      android: 'Android: in Chrome, tap the ⋮ menu, then Add to Home screen or Install app.',
+      tip: 'Then open WeDate from the home screen and set it up there. On iPhone, the home-screen app keeps its own data, separate from Safari.',
+    },
+    free: {
+      title: 'What works without a key',
+      items: [
+        'Discover: browse the idea library, filter it and save favorites.',
+        'Now: picks that fit the time of day, your mood and your limits. Allow location, or set your city in Settings, so the weather counts too.',
+        'Saved: your saved ideas, notes and history.',
+      ],
+    },
+    ai: {
+      title: 'Turn on AI ideas',
+      hint: 'Create, and "Deal me something new" in Now, use Google Gemini. For those you need your own free Gemini API key.',
+      steps: [
+        'Open Google AI Studio and sign in with your Google account.',
+        'Create an API key and copy it.',
+        'In Settings, under AI ideas, paste the key and tap Save.',
+        'Tap Test key. "It works!" means you\'re done. Leave the Model field blank.',
+      ],
+      getKey: 'Open Google AI Studio',
+      openSettings: 'Open Settings',
+    },
+    problems: {
+      title: 'If something goes wrong',
+      items: [
+        {
+          title: "Google didn't accept the key",
+          fix: 'Copy the whole key again from Google AI Studio, then paste it in Settings and tap Save.',
+        },
+        {
+          title: "You've hit Gemini's free limit",
+          fix: 'A free key can only make so many requests per minute and per day. Wait a while and try again.',
+        },
+        {
+          title: "Couldn't reach Gemini",
+          fix: 'Check your internet connection and try again. If it keeps happening, try again later.',
+        },
+        {
+          title: "Google doesn't know the model",
+          fix: 'Clear the Model field in Settings, so WeDate uses its default model.',
+        },
+        {
+          title: "Gemini's answer didn't work out",
+          fix: 'Just try again. Now and then Gemini sends an answer WeDate can\'t use.',
+        },
+      ],
+    },
+    privacy: {
+      title: 'Your privacy',
+      items: [
+        'No accounts and no tracking. Your ideas, notes and key stay on this phone.',
+        'Your key is only sent to Google, when you ask for AI ideas.',
+        'Keep names and private details out of the notes in Create. Google may use free-tier prompts to improve its products.',
+        'Moving to a new phone? Export a backup in Settings and import it there. Backups never include your key, so paste it again.',
+      ],
+    },
+  },
+
   problem: {
     errorTitle: 'Something went wrong',
     errorHint: 'Your saved ideas are safe. Try reloading the app.',
@@ -105,6 +174,8 @@ export const strings = {
       bad_output: "Gemini's answer didn't work out this time. Try again.",
     },
     openSettings: 'Open Settings',
+    howToKey: 'How to get a key',
+    whatToDo: 'What can I do?',
     picks: 'Meanwhile, from the library',
   },
 
